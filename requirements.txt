@@ -1,0 +1,21 @@
+# ============================================================
+# Dependências do projeto — Obligation Extraction for Compliance
+# Python 3.13+
+#
+# Estratégia: dependências incrementais.
+# Cada pacote é adicionado SOMENTE quando a funcionalidade
+# que o justifica é implementada. Não antecipar.
+#
+# Para instalar: .venv/bin/pip install -r requirements.txt
+# Para fixar versões após novos pacotes:
+#   .venv/bin/pip freeze > requirements.txt
+# ============================================================
+
+# --- Utilitários ---
+python-dotenv==1.2.2
+
+# --- HTTP (chamadas à API do LLM) ---
+requests==2.33.1
+
+# --- Barra de progresso ---
+tqdm>=4.66

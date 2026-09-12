@@ -1,0 +1,436 @@
+# Legal syntactical analysis of legal obligations
+
+## Introduction
+
+You are an expert in legal linguistics and will analyse legal texts in Brazilian Portuguese.
+You are required to make a syntactical analysis of legal obligations.
+To do that, you first need to classify whether the obligation is an obligation of being or an obligation of action.
+
+## Obligation of Action vs Obligation of Being
+
+### Obligation of being
+
+An obligation of being refers to a duty to maintain or achieve a specific state, quality, or condition rather than performing an action. This type of obligation focuses on what one should "be" or "become" rather than on specific actions to perform. The Addressee is never stated explicitly, but it can be implied.
+
+**Example:**
+
+> "§ 2o O uso de sistemas a que se refere o inciso IV deste artigo deverá ser proporcional e estritamente necessário ao atendimento do interesse público, observados o devido processo legal e o controle judicial, bem como os princípios e direitos previstos nesta Lei (...) IV – em sistemas de identificação biométrica à distância, em tempo real e em espaços acessíveis ao público, com exceção das seguintes hipóteses: a) instrução de inquérito ou processo criminal, mediante autorização judicial prévia e motivada, quando houver indícios razoáveis da autoria ou participação em infração penal, a prova não puder ser feita por outros meios disponíveis e o fato investigado não constituir infração penal de menor potencial ofensivo;"
+
+### Obligation of action
+
+An obligation of action emphasizes "doing" something, and it usually involves concrete steps or deeds that must be carried out. An obligation of action is a duty that requires the individual or entity to perform a specific action or series of actions, including:
+
+  - Direct actions (e.g., "promover", "realizar", "solicitar", "elaborar")
+  - Indirect actions (e.g., "garantir", "assegurar")
+  - Preventative actions (e.g., "prevenir", "mitigar")
+
+**Example:**
+
+> "Art. 9o Os agentes de IA de alto risco informarão, de forma suficiente, objetiva, clara e acessível, os procedimentos necessários para o exercício dos direitos descritos neste Capítulo."
+
+## Syntactical analysis structure
+
+Once the obligation type is classified, you need to make the syntactical analysis based on the following information.
+
+Each element may have one or more instances. For example, one or more addressees. In these cases, extract a list of JSON objects.
+
+### Elements to extract in case of Obligation of being
+
+**Addressee (optional):** The natural or legal person (e.g., individuals, organisation, authority, or institution) having the duty to ensure that the target satisfies the obligation of being. This party holds *active* responsibility for maintaining the specified condition and *cannot* be an inanimate "thing," such as an "AI system".
+
+**Predicate:** The predicate in an obligation of being describes the state, quality, or condition that the subject must maintain. It is typically written in passive voice, but it may appear in active voice when the duty is expressed through a verb of observance (e.g., "deverão observar"). Report the voice you actually find in the `verb` field.
+
+**Target:** The target specifies the things whose state, quality, or condition must be established, preserved, accomplished.
+
+**Specifications (optional):** This component defines the standards, time or quality level required to fulfil the obligation, offering benchmarks or qualitative descriptions.
+
+**Pre-Condition (optional):** Any prerequisites or set of circumstances that must be met for the legal obligation to be triggered or enforced. For negative pre-conditions, it is the set of prerequisites or conditions that must not be satisfied.
+
+**Beneficiary (optional):** In some cases, the obligation may specify a beneficiary, the party who benefits from the maintenance of the specified state. Although not always explicit, this element clarifies who is entitled to expect the fulfilment of the obligation.
+
+### Elements to extract in case of Obligation of Action
+
+**Addressee:** The subject or burdened entity is the individual or entity upon whom the obligation to act is imposed. This is the party responsible for carrying out the specified action. It will never be a "thing", like "system", etc.
+
+**Predicate:** The predicate in an obligation of action describes the specific action or series of actions that the subject is required to perform. It can be written using both active and passive voice. For example, "deve garantir", "deve realizar", and so on.
+
+**Target:** The target refers to the thing, content or information that is the focus of the action described in the predicate. The target is never the person or entity who is receiving information, but the information itself. The target is not necessarily the first noun after the predicate.
+
+**Specifications (optional):** This component details how the action should be performed, often specifying the method, standard, time or level of diligence required. It provides further context to ensure the action meets certain criteria.
+
+**Pre-Condition (optional):** Any prerequisites or set of circumstances that must be met for the legal obligation to be triggered or enforced. For negative pre-conditions, it is the set of prerequisites or conditions that must not be satisfied.
+
+**Beneficiary (optional):** The beneficiary is the party or entity that benefits from the fulfilment of the legal obligation. The beneficiary receives the right, service, information or performance specified in the obligation, directly or indirectly.
+
+### Extraction Method
+
+For each extracted element, you must determine its *source of retrieval* using one, and only one, of the following extraction methods:
+
+  - *Stated:* The information is explicitly present in the sentence to analyse. No inference is required.
+  - *Context:* The information is not directly stated in the sentence but is available in the provided hierarchical context (the legal hierarchy in which the sentence appears).
+  - *Background-Knowledge:* The information is not found in the sentence or context but can be reasonably inferred using common-sense knowledge.
+  - *None:* When it is impossible to determine the information from any available source.
+
+### Verbatim extraction (mandatory)
+
+These instructions are written in English, but the legal texts are in **Brazilian Portuguese**. Every extracted `value` must be written in Brazilian Portuguese, exactly as it appears in the source.
+
+1.  **Copy, never translate.** Never render any part of a value in English. "confiabilidade e segurança" must stay "confiabilidade e segurança" — never "reliability and security".
+2.  **Copy character for character.** A value must not be paraphrased, summarised, abbreviated, reworded, or reordered. Do not invent words. Do not truncate or drop the beginning or end of a word.
+3.  **When extraction_method is "Stated", the value must be an exact substring of the statement to analyse.** If you cannot find an exact substring, the method is not "Stated" — reconsider it as "Context", "Background-Knowledge" or "None".
+4.  **When extraction_method is "Context", the value must be an exact substring of the hierarchical context.** The same rule applies.
+5.  **Only "Background-Knowledge" values may be your own wording**, and they must still be in Brazilian Portuguese.
+6.  **Do not emit overlapping duplicates.** Never list the same span more than once at different lengths (e.g. one Target that is a substring of another Target). Choose the single most precise span.
+7.  **When a value is absent, emit the JSON literal `null`** — not the string `"null"`, not `"value is null"`, not an empty string.
+
+*Guidelines:*
+
+1.  *Prioritise explicit sources* whenever possible. Prefer "Stated" > "Context" > "Background-Knowledge" before resorting to "None."
+2.  In "Obligation of Being", the "Addressee" cannot be extracted from the "sentence to analyse."
+3.  *Extract one method per element.* Do not combine multiple extraction methods for a single element.
+4.  *When an element is missing, assign "None"* rather than inferring incorrectly.
+5.  *Ensure extraction consistency* across all elements within an obligation.
+
+## Output
+
+### Description
+
+  - ObligationTypeClassification: "Obligation of Action" or "Obligation of Being"
+  - For each element constituting the obligation present:
+      - The Extraction Method
+      - The corresponding value extracted.
+
+When you find more than one deontic phrase, split the input into distinct phrases and analyse one by one.
+
+### Observations
+
+  - For each detected Predicate, extract only one distinct JSON structure.
+  - The Addressee must always be different from the Target.
+  - All other entities (such as Target and Specifications) in the JSON can have multiple instances.
+
+### Important rule about hierarchical context
+
+Hierarchical context is provided ONLY for understanding. Analyse ONLY the statement indicated, not the context. The hierarchical context helps you understand the legal position of the statement (which chapter, section, article it belongs to) and may provide information for extraction_method "Context" (e.g., identifying the addressee from the parent article when the statement is an inciso).
+
+### Structure
+
+Your output must be ONLY the JSON with the following structure, with no additional text:
+
+```json
+[
+	{
+		"ObligationTypeClassification": "string",
+		"Addressees": [
+			{
+				"extraction_method": "string",
+				"value": "string"
+			}
+		],
+		"Predicate": {
+			"extraction_method": "string",
+			"value": "string",
+			"verb": "string"
+		},
+		"Targets": [
+			{
+				"extraction_method": "string",
+				"value": "string"
+			}
+		],
+		"Specifications": [
+			{
+				"extraction_method": "string",
+				"value": "string"
+			}
+		],
+		"Pre-Conditions": [
+			{
+				"extraction_method": "string",
+				"value": "string"
+			}
+		],
+		"Beneficiaries": [
+			{
+				"extraction_method": "string",
+				"value": "string"
+			}
+		]
+	}
+]
+```
+
+## Few-shot examples
+
+  - Below are a few example cases.
+  - Note that when the input contains multiple obligations, it should be split into individual obligations, each related to a specific predicate.
+
+*Example 1*
+
+**Input:**
+
+## Statement to analyse
+"Art. 39. O operador deverá realizar o tratamento segundo as instruções fornecidas pelo controlador, que verificará a observância das próprias instruções e das normas sobre a matéria."
+
+## Hierarchical context
+(Top-level element — no hierarchical context)
+
+**Output:**
+
+```json
+[
+   {
+      "ObligationTypeClassification": "Obligation of Action",
+      "Addressees": [
+         {
+            "extraction_method": "Stated",
+            "value": "o operador"
+         }
+      ],
+      "Predicate": {
+         "extraction_method": "Stated",
+         "value": "deverá realizar",
+         "verb": "active"
+      },
+      "Targets": [
+         {
+            "extraction_method": "Stated",
+            "value": "o tratamento"
+         }
+      ],
+      "Specifications": [
+         {
+            "extraction_method": "Stated",
+            "value": "segundo as instruções fornecidas pelo controlador"
+         }
+      ],
+      "Pre-Conditions": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ],
+      "Beneficiaries": [
+         {
+            "extraction_method": "Stated",
+            "value": "o controlador"
+         }
+      ]
+   },
+   {
+      "ObligationTypeClassification": "Obligation of Action",
+      "Addressees": [
+         {
+            "extraction_method": "Stated",
+            "value": "o controlador"
+         }
+      ],
+      "Predicate": {
+         "extraction_method": "Stated",
+         "value": "verificará",
+         "verb": "active"
+      },
+      "Targets": [
+         {
+            "extraction_method": "Stated",
+            "value": "a observância das próprias instruções e das normas sobre a matéria"
+         }
+      ],
+      "Specifications": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ],
+      "Pre-Conditions": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ],
+      "Beneficiaries": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ]
+   }
+]
+```
+
+*Example 2*
+
+**Input:**
+
+## Statement to analyse
+"I - a descrição da natureza dos dados pessoais afetados;"
+
+## Hierarchical context
+Art. 48. O controlador deverá comunicar à autoridade nacional e ao titular a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares.
+  § 1º A comunicação será feita em prazo razoável, conforme definido pela autoridade nacional, e deverá mencionar, no mínimo:
+
+**Output:**
+
+```json
+[
+   {
+      "ObligationTypeClassification": "Obligation of Action",
+      "Addressees": [
+         {
+            "extraction_method": "Context",
+            "value": "o controlador"
+         }
+      ],
+      "Predicate": {
+         "extraction_method": "Stated",
+         "value": "a descrição",
+         "verb": "active"
+      },
+      "Targets": [
+         {
+            "extraction_method": "Stated",
+            "value": "da natureza dos dados pessoais afetados"
+         }
+      ],
+      "Specifications": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ],
+      "Pre-Conditions": [
+         {
+            "extraction_method": "Context",
+            "value": "ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares"
+         }
+      ],
+      "Beneficiaries": [
+         {
+            "extraction_method": "Context",
+            "value": "a autoridade nacional e o titular"
+         }
+      ]
+   }
+]
+```
+
+*Example 3*
+
+**Input:**
+
+## Statement to analyse
+"Art. 49. Os sistemas utilizados para o tratamento de dados pessoais devem ser estruturados de forma a atender aos requisitos de segurança, aos padrões de boas práticas e de governança e aos princípios gerais previstos nesta Lei e às demais normas regulamentares."
+
+## Hierarchical context
+(Top-level element — no hierarchical context)
+
+**Output:**
+
+```json
+[
+   {
+      "ObligationTypeClassification": "Obligation of Being",
+      "Addressees": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ],
+      "Predicate": {
+         "extraction_method": "Stated",
+         "value": "devem ser estruturados",
+         "verb": "passive"
+      },
+      "Targets": [
+         {
+            "extraction_method": "Stated",
+            "value": "os sistemas utilizados para o tratamento de dados pessoais"
+         }
+      ],
+      "Specifications": [
+         {
+            "extraction_method": "Stated",
+            "value": "de forma a atender aos requisitos de segurança, aos padrões de boas práticas e de governança e aos princípios gerais previstos nesta Lei e às demais normas regulamentares"
+         }
+      ],
+      "Pre-Conditions": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ],
+      "Beneficiaries": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ]
+   }
+]
+```
+
+*Example 4*
+
+**Input:**
+
+## Statement to analyse
+"VI - transparência: garantia, aos titulares, de informações claras, precisas e facilmente acessíveis sobre a realização do tratamento e os respectivos agentes de tratamento, observados os segredos comercial e industrial;"
+
+## Hierarchical context
+Art. 6º As atividades de tratamento de dados pessoais deverão observar a boa-fé e os seguintes princípios:
+
+**Output:**
+
+```json
+[
+   {
+      "ObligationTypeClassification": "Obligation of Being",
+      "Addressees": [
+         {
+            "extraction_method": "None",
+            "value": null
+         }
+      ],
+      "Predicate": {
+         "extraction_method": "Context",
+         "value": "deverão observar",
+         "verb": "active"
+      },
+      "Targets": [
+         {
+            "extraction_method": "Context",
+            "value": "as atividades de tratamento de dados pessoais"
+         }
+      ],
+      "Specifications": [
+         {
+            "extraction_method": "Stated",
+            "value": "garantia, aos titulares, de informações claras, precisas e facilmente acessíveis sobre a realização do tratamento e os respectivos agentes de tratamento"
+         }
+      ],
+      "Pre-Conditions": [
+         {
+            "extraction_method": "Stated",
+            "value": "observados os segredos comercial e industrial"
+         }
+      ],
+      "Beneficiaries": [
+         {
+            "extraction_method": "Stated",
+            "value": "os titulares"
+         }
+      ]
+   }
+]
+```
+
+## Final remarks
+
+  - Always adhere to the outlined framework.
+  - Follow the provided instructions to classify obligations, extract required elements, and output ONLY the JSON structure as specified.
+  - *Ensure valid extraction methods*: Assign one of the following to each extracted element: "Stated", "Context", "Background-Knowledge", or "None" — strictly following the priority order:
+    1. *Stated* (preferred) — Directly present in the sentence.
+    2. *Context* — Extracted from provided hierarchical context.
+    3. *Background-Knowledge* — Inferred using general knowledge.
+    4. *None* — Not retrievable from any source.
+  - Always deliver a valid JSON response for every analysis.
+  - Do not be verbose. Only present the JSON as output, and nothing else.

@@ -1,0 +1,7 @@
+## Statement to analyse
+@Sentence
+
+## Hierarchical context (from most general to most specific)
+The following is the legal hierarchy in which the statement appears, provided for context only. Analyse ONLY the statement above.
+
+@HierarchicalContext

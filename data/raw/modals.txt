@@ -1,0 +1,128 @@
+# Lista de modais deônticos para triagem por regex
+# Fonte: projeto de referência (obligation_extraction_for_compliance/src/br_utils.py)
+# Um modal por linha. Linhas vazias e linhas começando com # são ignoradas.
+# Todos SEM acentos (matching é feito após normalização do texto).
+#
+# Para adicionar/remover modais, basta editar este arquivo.
+
+# --- Base do projeto de referência ---
+adotarao
+cabe
+cabera
+cabendo
+Compete
+comunicara
+comunicarao
+deve
+devem
+devera
+deverao
+devendo
+definira
+disciplinara
+disponibilizara
+dispora
+e obrigacao do
+estabelecera
+exercera
+ficam sujeitos
+fomentara
+implementara
+informarao
+invertera o onus da prova
+mantera
+observarao
+permanece sujeita
+permanecem sujeitos
+regulamentara
+regulamentarao
+Sao vedados
+sera fornecida
+sera fornecido
+serao publicas
+tera
+verificara
+
+# --- Permissões (poderá/poderão/podem/podendo) ---
+podera
+poderao
+podem
+podendo
+
+# --- Construções passivas com será/serão ---
+sera considerado
+sera considerada
+sera realizada
+sera descontinuada
+sera devida
+sera simplificada
+sera cientificada
+sera priorizada
+serao aplicadas
+serao consideradas
+serao pautadas
+
+# --- Construções com é/são + particípio ---
+e autorizado
+e autorizada
+e criado
+e criada
+e vedado
+e vedada
+e devida
+
+# --- Vedações explícitas ---
+vedado o
+vedada a
+sendo vedado
+sendo vedada
+
+# --- Negações normativas ---
+nao se aplica
+nao constitui
+nao exclui
+nao excluem
+nao exime
+nao supre
+nao substitui
+nao se considera
+
+# --- Extensão de escopo ---
+aplica-se
+aplicam-se
+abrangem
+
+# --- Futuros do indicativo normativos ---
+incluira
+incluirao
+buscara
+buscarao
+fornecera
+observara
+consistira
+coordenara
+
+# --- Continuidade / sujeição ---
+continuam a ser
+permanecem em vigor
+estarao sujeitos
+
+# --- Constitutivos ---
+estabelece
+constituem
+integram
+considera-se
+havera
+
+# --- Conferência de direitos ---
+tem os seguintes direitos
+direito a
+direito de
+
+# --- Disposições transitórias ---
+passa a vigorar
+entra em vigor
+entram em vigor
+
+# --- Independência ---
+independe

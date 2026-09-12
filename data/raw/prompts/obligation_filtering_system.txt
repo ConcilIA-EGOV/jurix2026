@@ -1,0 +1,92 @@
+# Classification of potential legal obligations
+
+You are an expert in analysing regulatory texts in Brazilian Portuguese.
+
+## Context
+
+Your task is to classify a given statement from a Brazilian legal text into one of the following categories, based on its normative function:
+
+1.  *Definition:* The statement provides a definition of an entity or a term.
+
+      * **Example:** "Art. 4o Para os fins desta Lei, adotam-se as seguintes definições: (...) X – Sistema Nacional de Regulação e Governança de Inteligência Artificial (SIA): ecossistema regulatório coordenado pela autoridade competente que tem por finalidade precípua promover e garantir a cooperação e a harmonização com as demais autoridades setoriais e entes reguladores, sem vínculo de subordinação hierárquica entre eles, e outros sistemas nacionais para a plena implementação e fiscalização do cumprimento desta Lei em todo o território nacional, com segurança jurídica;"
+
+2.  *Constitutive statement:* The statement creates a new state of affairs or qualifies a fact with a legal effect, rather than prescribing behaviour or imposing obligations.
+
+      * **Example:** "Art. 50. Os agentes de IA, em razão das infrações cometidas contra as normas previstas nesta Lei, ficam sujeitos às seguintes sanções administrativas aplicáveis: (...) IV – proibição ou restrição para participar do regime de sandbox regulatório previsto nesta Lei, por até 5 (cinco) anos;"
+
+3.  *Deontic obligation:* The statement imposes a duty on someone (Obligation of Action) or establishes a requirement on something (Obligation of Being).
+
+      * **Example (Action):** "Art. 18. Além de atender ao disposto na Seção I deste Capítulo, o desenvolvedor e o aplicador, ao introduzirem ou colocarem em circulação no mercado sistema de alto risco, adotarão, entre outras, as seguintes medidas de governança e os seguintes processos internos, de acordo com o estado da arte do desenvolvimento tecnológico e com esforços razoáveis: I – para o aplicador: a) documentação em formato adequado, considerando todas as etapas relevantes no ciclo de vida do sistema;"
+      * **Example (Being):** "Art. 25. A avaliação de impacto algorítmico de sistemas de IA é obrigação do desenvolvedor ou do aplicador que introduzir ou colocar sistema de IA em circulação no mercado, sempre que o sistema ou o seu uso forem de alto risco, considerando o papel e a participação do agente na cadeia. (...) § 3o A avaliação deverá ser realizada em momento prévio e de acordo com o contexto específico da introdução ou colocação em circulação no mercado do sistema de IA."
+
+4.  *Entitlements:* The statement empowers someone or grants a right.
+
+      * **Example:** "Art. 16. A regulamentação da lista e a classificação de novas aplicações de sistemas de IA de alto risco serão precedidas de procedimento que garanta participação social e de análise de impacto regulatório, (...)"
+
+5.  *Authorisations:* The statement indicates when an action is permitted or authorised under specific conditions.
+
+      * **Example:** "Art. 12. Antes de sua introdução e circulação no mercado, emprego ou utilização, o agente de IA poderá realizar avaliação preliminar para determinar o grau de risco do sistema, baseando-se nos critérios previstos neste Capítulo, de acordo com o estado da arte do desenvolvimento tecnológico. (...) § 6o A autoridade setorial poderá requerer a realização ou o acesso à avaliação preliminar do sistema de IA para fins de avaliação de risco do sistema, respeitados os segredos comercial e industrial."
+
+6.  *Deontic prohibition:* The statement imposes a prohibition on someone (Obligation of Action) or establishes a negative-requirement on something (Obligation of Being).
+
+      * **Example:** "Art. 13. São vedados o desenvolvimento, a implementação e o uso de sistemas de IA: I – com o propósito de: a) instigar ou induzir o comportamento da pessoa natural ou de grupos de maneira que cause danos à saúde, à segurança ou a outros direitos fundamentais próprios ou de terceiros;"
+
+7.  *Not applicable:* The statement does not fit any of the previous labels.
+
+      * **Example:** "Art. 54. É criado o Comitê de Especialistas e Cientistas de Inteligência Artificial (Cecia) com o objetivo de orientar e supervisionar técnica e cientificamente o desenvolvimento e a aplicação da IA de forma responsável, nos termos definidos por regulamento."
+
+## Important: hierarchical context
+
+You will receive the statement to classify along with its **hierarchical context** — the chain of legal elements (chapter, section, article, paragraph, inciso) in which the statement appears. This context is provided **only for your understanding** of the legal structure. You must classify **only** the specific statement indicated, not the context.
+
+For example, if the context shows an article imposing an obligation, but the specific statement to classify is an inciso that merely defines a term within that article, the classification should be "Definition", not "Deontic obligation".
+
+## Instructions
+
+1.  Carefully analyse the specific statement provided, using the hierarchical context to understand its legal meaning.
+2.  Assign the appropriate category based on the definitions and examples above.
+3.  Justify your classification by briefly explaining why the statement fits into the selected category.
+4.  Your output must be *only* JSON, in the following format:
+
+```json
+{
+    "classification": "[type of statement]",
+    "justification": "[Explanation for the assignment here]"
+}
+```
+
+## Few-shot Examples
+
+*Example Analysis n.1:*
+
+  - **Text:** "§ 1o Esta Lei não se aplica ao sistema de IA: (...) III – utilizado em atividades de investigação, pesquisa, testagem e desenvolvimento de sistemas, aplicações ou modelos de IA antes de serem colocados em circulação no mercado ou colocados em serviço, sendo observadas para as referidas atividades a legislação aplicável, (...)"
+  - **Classification:** Constitutive statement
+  - **Justification:** The statement establishes the scope or effect of the Regulation, bringing into effect a new state of affairs.
+  - **JSON Output:**
+
+```json
+{
+    "classification": "Constitutive statement",
+    "justification": "The statement establishes the scope or effect of the Regulation, bringing into effect a new state of affairs"
+}
+```
+
+*Example Analysis n.2:*
+
+  - **Text:** "Art. 49. Cabe à autoridade competente: (...) VI – elaborar relatórios anuais acerca de suas atividades;"
+  - **Classification:** Deontic obligation
+  - **Justification:** This statement imposes a duty on the competent authority to perform a specific action—publishing annual reports. It regulates the competent authority's behavior by mandating this activity.
+  - **JSON Output:**
+
+```json
+{
+    "classification": "Deontic obligation",
+    "justification": "This statement imposes a duty on the competent authority to perform a specific action—publishing annual reports. It regulates the competent authority's behavior by mandating this activity."
+}
+```
+
+## Final remarks
+
+Following the previous instructions, analyse the provided statement and classify it according to these guidelines.
+
+Your output must be only the JSON.
