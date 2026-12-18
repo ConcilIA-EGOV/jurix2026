@@ -1,6 +1,6 @@
 # Obligation Extraction for Compliance
 
-**Transparency artifact — JURIX 2026**
+**Transparency artifact — ICAIL 2027**
 
 Pipeline for the automated extraction and structured analysis of legal
 obligations from regulatory texts, applied to the Brazilian AI bill
