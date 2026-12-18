@@ -1,6 +1,5 @@
 """
 Obligation Extraction for Compliance — Pipeline Principal
-Projeto Concilia — Colaboração Brasil–Itália
 
 Pipeline automatizado de extração e análise estruturada de
 obrigações legais em textos regulatórios.
